@@ -40,5 +40,12 @@ module TrackitApi
     # Middleware like session, flash, cookies can be added back manually.
     # Skip views, helpers and assets when generating a new resource.
     config.api_only = true
+
+    # Devise/Warden requires a session store to write the user during sign_in.
+    # We use JWT for auth (devise-jwt), so the session is effectively a no-op
+    # but the middleware must exist or Warden raises DisabledSessionError.
+    config.session_store :cookie_store, key: "_trackit_session"
+    config.middleware.use ActionDispatch::Cookies
+    config.middleware.use config.session_store, config.session_options
   end
 end
