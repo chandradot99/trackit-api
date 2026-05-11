@@ -14,7 +14,7 @@ gem "devise"
 gem "devise-jwt"
 
 # Background jobs
-gem "sidekiq", "~> 7.3"
+gem "sidekiq", "~> 8.1"
 gem "sidekiq-cron"
 
 # CORS
